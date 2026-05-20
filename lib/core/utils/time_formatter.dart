@@ -1,0 +1,16 @@
+class TimeFormatter {
+  const TimeFormatter._();
+
+  static String mmss(int seconds) {
+    final minutes = seconds ~/ 60;
+    final remainingSeconds = seconds % 60;
+    return '${minutes.toString().padLeft(2, '0')}:${remainingSeconds.toString().padLeft(2, '0')}';
+  }
+
+  static String compact(int? seconds) {
+    if (seconds == null || seconds <= 0) {
+      return '--:--';
+    }
+    return mmss(seconds);
+  }
+}

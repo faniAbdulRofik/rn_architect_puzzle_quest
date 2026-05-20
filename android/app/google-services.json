@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "896116908067",
+    "project_id": "rn-architect",
+    "storage_bucket": "rn-architect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:896116908067:android:cc08e8730f545e8ba3d196",
+        "android_client_info": {
+          "package_name": "com.example.rn_architect_puzzle_quest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtpZ8c8KvSYlyBnnYf5aJJ75qcgXCY3Ak"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
