@@ -7,6 +7,7 @@ import '../../app/theme.dart';
 import '../../core/widgets/blueprint_background.dart';
 import '../../core/widgets/game_button.dart';
 import '../../core/widgets/glass_panel.dart';
+import '../../core/widgets/responsive_content.dart';
 import '../../services/local_storage_service.dart';
 import '../../services/sound_service.dart';
 
@@ -64,8 +65,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
+            child: ResponsiveContent(
+              maxWidth: 720,
+              child: Column(
+                children: [
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
@@ -170,7 +173,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     }
                   },
                 ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

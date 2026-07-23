@@ -80,8 +80,7 @@ class LocalStorageService {
     await _prefs.setString(AppConstants.localScoresKey, jsonEncode(data));
   }
 
-  Future<void> resetLocalProgress() async {
-    await _prefs.remove(AppConstants.localScoresKey);
-    await _prefs.setInt(AppConstants.winStreakKey, 0);
+  Future<void> resetAllData() async {
+    await _prefs.clear();
   }
 }

@@ -1,11 +1,19 @@
 import 'package:flutter/foundation.dart';
 
 import '../../services/local_storage_service.dart';
+import '../../services/score_service.dart';
+import '../../services/sound_service.dart';
 
 class SettingsController extends ChangeNotifier {
-  SettingsController(this._localStorageService);
+  SettingsController(
+    this._localStorageService,
+    this._soundService,
+    this._scoreService,
+  );
 
   final LocalStorageService _localStorageService;
+  final SoundService _soundService;
+  final ScoreService _scoreService;
 
   bool soundEnabled = true;
   bool musicEnabled = true;
@@ -16,6 +24,7 @@ class SettingsController extends ChangeNotifier {
     musicEnabled = _localStorageService.musicEnabled;
     vibrationEnabled = _localStorageService.vibrationEnabled;
     notifyListeners();
+    _soundService.syncMusic();
   }
 
   Future<void> setSoundEnabled(bool value) async {
@@ -28,6 +37,7 @@ class SettingsController extends ChangeNotifier {
     musicEnabled = value;
     notifyListeners();
     await _localStorageService.setMusicEnabled(value);
+    await _soundService.setMusicEnabled(value);
   }
 
   Future<void> setVibrationEnabled(bool value) async {
@@ -36,8 +46,12 @@ class SettingsController extends ChangeNotifier {
     await _localStorageService.setVibrationEnabled(value);
   }
 
-  Future<void> resetLocalProgress() async {
-    await _localStorageService.resetLocalProgress();
+  Future<void> resetAllGameData() async {
+    await _scoreService.resetAllGameData();
+    soundEnabled = true;
+    musicEnabled = true;
+    vibrationEnabled = true;
+    await _soundService.syncMusic();
     notifyListeners();
   }
 }

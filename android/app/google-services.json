@@ -12,7 +12,20 @@
           "package_name": "com.example.rn_architect_puzzle_quest"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "896116908067-uu3gas0td9jhumvtnlaabuo3dutjo5up.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.rn_architect_puzzle_quest",
+            "certificate_hash": "a64aa551d6f581115b4a4f6c6622b04d9f4cca29"
+          }
+        },
+        {
+          "client_id": "896116908067-63i63t8s4lvkmeplhupd3hsi389ofvq4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCtpZ8c8KvSYlyBnnYf5aJJ75qcgXCY3Ak"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "896116908067-63i63t8s4lvkmeplhupd3hsi389ofvq4.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "896116908067-p9ka9tq2uaq7lbfhavimg8actd4vt6p1.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.rnArchitectPuzzleQuest"
+              }
+            }
+          ]
         }
       }
     }

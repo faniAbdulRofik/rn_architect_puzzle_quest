@@ -802,52 +802,69 @@ class _OpeningOverlay extends StatelessWidget {
     return Positioned.fill(
       child: Container(
         color: Colors.black.withValues(alpha: 0.72),
-        child: Center(
-          child: GlassPanel(
-            margin: const EdgeInsets.all(24),
-            padding: const EdgeInsets.all(18),
-            borderColor: AppTheme.gold.withValues(alpha: 0.5),
-            child: preview
-                ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Memorize the Design',
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 12),
-                      AspectRatio(
-                        aspectRatio: 1,
-                        child: ArchitectureImageView(puzzle: controller.puzzle),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Starting in ${controller.previewRemaining}',
-                        style: const TextStyle(
-                          color: AppTheme.gold,
-                          fontWeight: FontWeight.w900,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final panelWidth = math.min(constraints.maxWidth - 32, 720.0);
+            final panelHeight = math.min(
+              constraints.maxHeight - 32,
+              panelWidth + 110,
+            );
+            return Center(
+              child: SizedBox(
+                width: panelWidth,
+                height: preview ? panelHeight : null,
+                child: GlassPanel(
+                  padding: const EdgeInsets.all(18),
+                  borderColor: AppTheme.gold.withValues(alpha: 0.5),
+                  child: preview
+                      ? Column(
+                          children: [
+                            Text(
+                              'Memorize the Design',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 12),
+                            Expanded(
+                              child: Center(
+                                child: AspectRatio(
+                                  aspectRatio: 1,
+                                  child: ArchitectureImageView(
+                                    puzzle: controller.puzzle,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              'Starting in ${controller.previewRemaining}',
+                              style: const TextStyle(
+                                color: AppTheme.gold,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '${controller.countdownRemaining}',
+                              style: const TextStyle(
+                                fontSize: 86,
+                                fontWeight: FontWeight.w900,
+                                color: AppTheme.gold,
+                              ),
+                            ),
+                            Text(
+                              'Board empty. Build it from zero.',
+                              style: Theme.of(context).textTheme.bodyLarge,
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  )
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '${controller.countdownRemaining}',
-                        style: const TextStyle(
-                          fontSize: 86,
-                          fontWeight: FontWeight.w900,
-                          color: AppTheme.gold,
-                        ),
-                      ),
-                      Text(
-                        'Board empty. Build it from zero.',
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                    ],
-                  ),
-          ),
+                ),
+              ),
+            );
+          },
         ),
       ),
     );

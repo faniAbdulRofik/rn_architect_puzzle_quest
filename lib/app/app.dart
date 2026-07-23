@@ -45,7 +45,9 @@ class RNArchitectPuzzleQuestApp extends StatelessWidget {
         Provider<StorageService>.value(value: storageService),
         Provider<SoundService>.value(value: soundService),
         ChangeNotifierProvider(
-          create: (_) => SettingsController(localStorageService)..load(),
+          create: (_) =>
+              SettingsController(localStorageService, soundService, scoreService)
+                ..load(),
         ),
       ],
       child: MaterialApp.router(

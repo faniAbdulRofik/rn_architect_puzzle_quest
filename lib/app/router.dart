@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/constants/game_difficulty.dart';
-import '../features/about/about_screen.dart';
 import '../features/collection/collection_screen.dart';
+import '../features/auth/login_screen.dart';
 import '../features/difficulty/difficulty_screen.dart';
 import '../features/game/game_screen.dart';
 import '../features/home/home_screen.dart';
@@ -27,6 +27,11 @@ class AppRouter {
           path: '/',
           name: 'splash',
           builder: (context, state) => const SplashScreen(),
+        ),
+        GoRoute(
+          path: '/login',
+          name: 'login',
+          builder: (context, state) => const LoginScreen(),
         ),
         GoRoute(
           path: '/onboarding',
@@ -89,11 +94,6 @@ class AppRouter {
           path: '/settings',
           name: 'settings',
           builder: (context, state) => const SettingsScreen(),
-        ),
-        GoRoute(
-          path: '/about',
-          name: 'about',
-          builder: (context, state) => const AboutScreen(),
         ),
       ],
       errorBuilder: (context, state) =>

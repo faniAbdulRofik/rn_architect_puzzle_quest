@@ -41,6 +41,7 @@ dependencies:
   firebase_storage: ^13.4.1
   flutter_animate: ^4.5.2
   go_router: ^17.2.3
+  google_sign_in: ^7.2.0
   provider: ^6.1.5+1
   shared_preferences: ^2.5.5
 
@@ -70,6 +71,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/sounds/
+    - assets/music/
     - assets/backgrounds/
 
   # An image asset can refer to one or more resolution-specific "variants", see

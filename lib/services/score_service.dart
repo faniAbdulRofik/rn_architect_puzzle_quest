@@ -32,6 +32,64 @@ class ScoreService {
   final AuthService authService;
   final LocalStorageService localStorageService;
 
+  Future<void> resetAllGameData() async {
+    Object? cloudError;
+    StackTrace? cloudStackTrace;
+
+    if (firebaseEnabled) {
+      try {
+        final firestore = FirebaseFirestore.instance;
+        final uid = authService.currentUid;
+        await _deleteUserDocuments(
+          firestore.collection(AppConstants.scoresCollection),
+          uid,
+        );
+        await _deleteUserDocuments(
+          firestore.collection(AppConstants.progressCollection),
+          uid,
+        );
+        await firestore.collection(AppConstants.usersCollection).doc(uid).set({
+          'uid': uid,
+          'displayName': authService.displayName,
+          'isGuest': false,
+          'totalScore': 0,
+          'completedPuzzle': 0,
+          'bestTime': null,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      } catch (error, stackTrace) {
+        cloudError = error;
+        cloudStackTrace = stackTrace;
+      }
+    }
+
+    await localStorageService.resetAllData();
+
+    if (cloudError != null) {
+      Error.throwWithStackTrace(cloudError, cloudStackTrace!);
+    }
+  }
+
+  Future<void> _deleteUserDocuments(
+    CollectionReference<Map<String, dynamic>> collection,
+    String uid,
+  ) async {
+    while (true) {
+      final snapshot = await collection
+          .where('uid', isEqualTo: uid)
+          .limit(400)
+          .get();
+      if (snapshot.docs.isEmpty) {
+        return;
+      }
+      final batch = FirebaseFirestore.instance.batch();
+      for (final document in snapshot.docs) {
+        batch.delete(document.reference);
+      }
+      await batch.commit();
+    }
+  }
+
   Future<void> submitResult(GameResultModel result) async {
     final score = ScoreModel(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -97,6 +155,23 @@ class ScoreService {
     final localScores = localStorageService.getLocalScores();
     localScores.sort((a, b) => b.score.compareTo(a.score));
     return localScores.take(50).toList();
+  }
+
+  Future<List<ScoreModel>> fetchCurrentUserScores() async {
+    if (firebaseEnabled && authService.isSignedIn) {
+      try {
+        final snapshot = await FirebaseFirestore.instance
+            .collection(AppConstants.scoresCollection)
+            .where('uid', isEqualTo: authService.currentUid)
+            .get();
+        final scores = snapshot.docs.map(ScoreModel.fromFirestore).toList();
+        scores.sort((a, b) => b.completedAt.compareTo(a.completedAt));
+        return scores;
+      } catch (_) {
+        // Use the device cache while offline or if Firestore is unavailable.
+      }
+    }
+    return localStorageService.getLocalScores();
   }
 
   Future<HomeStats> fetchHomeStats() async {
@@ -177,7 +252,7 @@ class ScoreService {
     await ref.set({
       'uid': score.uid,
       'displayName': score.displayName,
-      'isGuest': true,
+      'isGuest': false,
       'totalScore': FieldValue.increment(score.score),
       'completedPuzzle': FieldValue.increment(1),
       'bestTime': bestTime == null || score.timeInSeconds < bestTime

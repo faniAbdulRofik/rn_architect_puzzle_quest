@@ -9,12 +9,14 @@ class ScoreBadge extends StatelessWidget {
     required this.value,
     required this.icon,
     this.color = AppTheme.cyan,
+    this.valueMaxLines = 1,
   });
 
   final String label;
   final String value;
   final IconData icon;
   final Color color;
+  final int valueMaxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +41,7 @@ class ScoreBadge extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -48,14 +51,22 @@ class ScoreBadge extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  value,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 18,
-                    color: Colors.white,
+                SizedBox(
+                  height: 38,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      value,
+                      maxLines: valueMaxLines,
+                      softWrap: true,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 18,
+                        height: 1.05,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
                 ),
               ],

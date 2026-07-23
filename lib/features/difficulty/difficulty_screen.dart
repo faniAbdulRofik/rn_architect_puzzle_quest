@@ -6,6 +6,7 @@ import '../../core/constants/game_difficulty.dart';
 import '../../core/widgets/blueprint_background.dart';
 import '../../core/widgets/game_top_bar.dart';
 import '../../core/widgets/mission_card.dart';
+import '../../core/widgets/responsive_content.dart';
 
 class DifficultyScreen extends StatelessWidget {
   const DifficultyScreen({super.key});
@@ -22,11 +23,13 @@ class DifficultyScreen extends StatelessWidget {
               onBack: () => context.goNamed('home'),
             ),
             Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
-                itemBuilder: (context, index) {
-                  final difficulty = PuzzleDifficulty.values[index];
-                  return MissionCard.difficulty(
+              child: ResponsiveContent(
+                maxWidth: 760,
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+                  itemBuilder: (context, index) {
+                    final difficulty = PuzzleDifficulty.values[index];
+                    return MissionCard.difficulty(
                         difficulty: difficulty,
                         onTap: () => context.goNamed(
                           'puzzleSelection',
@@ -36,10 +39,11 @@ class DifficultyScreen extends StatelessWidget {
                       .animate()
                       .fadeIn(delay: (80 * index).ms)
                       .slideY(begin: 0.16);
-                },
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: 12),
-                itemCount: PuzzleDifficulty.values.length,
+                  },
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 12),
+                  itemCount: PuzzleDifficulty.values.length,
+                ),
               ),
             ),
           ],

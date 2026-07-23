@@ -10,6 +10,7 @@ import '../../core/widgets/architecture_image_view.dart';
 import '../../core/widgets/blueprint_background.dart';
 import '../../core/widgets/game_button.dart';
 import '../../core/widgets/glass_panel.dart';
+import '../../core/widgets/responsive_content.dart';
 import '../../core/widgets/star_rating.dart';
 import '../../models/game_result_model.dart';
 import '../../models/game_session_args.dart';
@@ -63,9 +64,11 @@ class _ResultScreenState extends State<ResultScreen> {
         child: Stack(
           children: [
             SafeArea(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
-                children: [
+              child: ResponsiveContent(
+                maxWidth: 720,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+                  children: [
                   Text(
                     'Mission Completed!',
                     textAlign: TextAlign.center,
@@ -136,7 +139,8 @@ class _ResultScreenState extends State<ResultScreen> {
                     secondary: true,
                     onPressed: () => context.goNamed('home'),
                   ),
-                ],
+                  ],
+                ),
               ),
             ),
             Align(

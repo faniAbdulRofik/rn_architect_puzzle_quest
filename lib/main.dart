@@ -27,7 +27,6 @@ Future<void> main() async {
   await localStorageService.init();
 
   final authService = AuthService(firebaseEnabled: firebaseEnabled);
-  await authService.ensureSignedIn();
 
   runApp(
     RNArchitectPuzzleQuestApp(

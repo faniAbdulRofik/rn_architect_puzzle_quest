@@ -10,6 +10,7 @@ import '../../core/constants/app_constants.dart';
 import '../../core/widgets/blueprint_background.dart';
 import '../../core/widgets/neon_border_container.dart';
 import '../../services/local_storage_service.dart';
+import '../../services/auth_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -27,6 +28,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _goNext() {
     if (!mounted) {
+      return;
+    }
+    final auth = context.read<AuthService>();
+    if (!auth.isSignedIn) {
+      context.goNamed('login');
       return;
     }
     final storage = context.read<LocalStorageService>();

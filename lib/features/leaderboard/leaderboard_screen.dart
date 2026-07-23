@@ -9,6 +9,7 @@ import '../../core/utils/time_formatter.dart';
 import '../../core/widgets/blueprint_background.dart';
 import '../../core/widgets/game_top_bar.dart';
 import '../../core/widgets/glass_panel.dart';
+import '../../core/widgets/responsive_content.dart';
 import '../../models/score_model.dart';
 import '../../services/score_service.dart';
 
@@ -27,9 +28,11 @@ class LeaderboardScreen extends StatelessWidget {
               onBack: () => context.goNamed('home'),
             ),
             Expanded(
-              child: FutureBuilder<List<ScoreModel>>(
-                future: context.read<ScoreService>().fetchLeaderboard(),
-                builder: (context, snapshot) {
+              child: ResponsiveContent(
+                maxWidth: 900,
+                child: FutureBuilder<List<ScoreModel>>(
+                  future: context.read<ScoreService>().fetchLeaderboard(),
+                  builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Center(child: CircularProgressIndicator());
                   }
@@ -52,7 +55,8 @@ class LeaderboardScreen extends StatelessWidget {
                         const SizedBox(height: 10),
                     itemCount: scores.length,
                   );
-                },
+                  },
+                ),
               ),
             ),
           ],
